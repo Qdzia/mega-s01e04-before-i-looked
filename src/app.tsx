@@ -4,6 +4,7 @@ import { lane } from './lane.js';
 import { readStatus } from './status.js';
 import { Layout } from './views/layout.js';
 import { StatusBoard } from './views/status.js';
+import { createDigestApi } from './digest/api.js';
 import { createDigestPage } from './digest/page.js';
 
 export function createApp(config: RigConfig = loadConfig()) {
@@ -11,6 +12,7 @@ export function createApp(config: RigConfig = loadConfig()) {
 
   app.get('/health', (c) => c.json({ ok: true, lane: lane().id }));
   app.route('/digest', createDigestPage(config));
+  app.route('/api/digest', createDigestApi(config));
 
   app.get('/', (c) =>
     c.html(

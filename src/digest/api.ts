@@ -7,9 +7,12 @@ export function createDigestApi(config: RigConfig) {
   const app = new Hono();
 
   app.get('/:night', (c) => {
+    const night = c.req.param('night');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(night)) return c.notFound();
+
     let rows: DigestRow[];
     try {
-      rows = readNight(config.runsDir, c.req.param('night')).rows;
+      rows = readNight(config.runsDir, night).rows;
     } catch (error) {
       if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT') {
         return c.json({ error: 'Night not found' }, 404);
